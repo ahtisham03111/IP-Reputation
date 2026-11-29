@@ -6,7 +6,7 @@ import streamlit as st
 from engine import parse_ips, lookup, excel, COLUMNS
 
 st.set_page_config(page_title='SOC IP Intelligence',page_icon='🛡️',layout='wide')
-st.title('SOC IP Intelligence')
+st.title('RTZ SOC IP Intelligence')
 st.caption('Bulk IP reputation • VirusTotal + AbuseIPDB • Excel reporting')
 
 def secret(name):
@@ -19,7 +19,7 @@ def gate(): return threading.Lock()
 vt, abuse = str(secret('VT_API_KEY') or '').strip(), str(secret('ABUSEIPDB_API_KEY') or '').strip()
 if not vt or not abuse:
     st.error('Configure VT_API_KEY and ABUSEIPDB_API_KEY in server secrets before running.'); st.stop()
-st.info('Use only authorized public IP indicators. Lookups transmit IPs to both providers. Keep the hosted app private.')
+st.info('Check IP Reputation')
 text=st.text_area('IP addresses',height=180,placeholder='One IP per line, or separated by commas or spaces')
 upload=st.file_uploader('Upload bulk IP list (Excel XLSX, CSV or TXT)',type=['txt','csv','xlsx'])
 st.caption('Excel: first worksheet, with a header IP Address, IP, IP Addresses or IP_Address. Manual input is optional.')
